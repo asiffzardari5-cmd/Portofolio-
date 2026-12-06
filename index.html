@@ -142,9 +142,13 @@ function setLang(l,a){L=l;document.documentElement.lang=l;const t=T[l];$$('[data
 $$('.dock .sl button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));$('#soft').innerHTML=t.soft.map((s,i)=>`<span class="rv zm" style="--d:${i*.06}s">${s}</span>`).join('');
 $$('.card .ft b').forEach((e,k)=>e.textContent=D[k][l=='id'?1:2]);$$('.v .ft a').forEach(a=>a.textContent=t.ev);
 const m=t.mq.map(s=>s+'<i class="dz"></i>').join('');$$('.tk').forEach(e=>e.innerHTML=m.repeat(6));try{localStorage.setItem('lg',l)}catch(e){}}
+D.push(
+["assets/design/dewa-printing-order-guide.jpg","Panduan Pemesanan - Dewa Printing","Order Guide - Dewa Printing","SOCIAL"],
+["assets/design/dewa-printing-eid-greeting.jpg","Ucapan Idulfitri - Dewa Printing","Eid al-Fitr Greeting - Dewa Printing","SOCIAL"]
+);
 $('#trs').innerHTML=[...Array(10)].map((_,i)=>{const s=1-i*.095,y=190-i*9;return `<polygon points="110,${y-170*s} ${110+105*s},${y} ${110-105*s},${y}"/>`}).join('');
 $('#swg').innerHTML=SW.map(s=>`<div class="rv"><b>${s[1]}</b><span>${s[0]} · ${s[2]}%</span><div class="seg">${[...Array(20)].map((_,k)=>`<i class="${k<s[2]/5?'f':''}" style="--k:${k}"></i>`).join('')}</div></div>`).join('');
-$('#gr').innerHTML=D.map((d,i)=>`<div class="card rv ${['fl','zm','rt','fr'][i%4]} tilt" data-cur="VIEW" data-i="${i}" style="--d:${(i%4)*.12}s"><div class="tp"><span>IMG_0${i+1}</span><span>${d[3]}</span></div><div class="im" style="--d:${(i%4)*.12}s"><img src="${d[0]}" alt="${d[1]}"></div><div class="ft"><b></b><span>↗</span></div></div>`).join('');
+$('#gr').innerHTML=D.map((d,i)=>`<div class="card rv ${['fl','zm','rt','fr'][i%4]} tilt" data-cur="VIEW" data-i="${i}" style="--d:${(i%4)*.12}s"><div class="tp"><span>IMG_${String(i+1).padStart(2,'0')}</span><span>${d[3]}</span></div><div class="im" style="--d:${(i%4)*.12}s"><img src="${d[0]}" alt="${d[1]}"></div><div class="ft"><b></b><span>↗</span></div></div>`).join('');
 function renderVideos(mode='long',revealNow=false){const videos=V[mode];$('#vd').innerHTML=videos.map((v,i)=>`<div class="v ${v.type} rv ${i%2?'fr':'fl'}" style="--d:${i*.12}s"><div class="tp"><span class="rec">REC</span><span>VID_0${i+1}.MP4</span></div><div class="pv" data-v="${v.id}"><div class="pt"><i class="dz"></i><b>${mode==='short'?'SHORT':'LONG'}_0${i+1}</b></div><button class="play" data-cur="PLAY" aria-label="Play">▶</button></div><div class="ft"><span>${mode==='short'?'SHORT':'LONG'}_0${i+1}</span><a target="_blank" rel="noopener" data-cur="GO" href="https://www.youtube.com/${mode==='short'?`shorts/${v.id}`:`watch?v=${v.id}`}"></a></div></div>`).join('');if(revealNow)requestAnimationFrame(()=>$$('#vd .v').forEach((card,i)=>{card.classList.add('in');setTimeout(()=>card.classList.add('rdy'),1500+i*120)}))}
 renderVideos();
 $$('[data-video-mode]').forEach(b=>b.onclick=()=>{$$('[data-video-mode]').forEach(tab=>tab.setAttribute('aria-pressed',String(tab===b)));renderVideos(b.dataset.videoMode,true)});
@@ -173,7 +177,7 @@ addEventListener('mousedown',e=>{cr.classList.add('d');});addEventListener('mous
 // tilt
 $$('.tilt').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`rotateY(${(x-.5)*5}deg) rotateX(${(.5-y)*5}deg) scale(1.01)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
 // lightbox
-let cur=0;const lb=$('#lb');function show(i){cur=(i+D.length)%D.length;$('#lb img').src=D[cur][0];$('#lb span').textContent=`IMG_0${cur+1} // ${D[cur][L=='id'?1:2]}`;lb.classList.add('o')}
+let cur=0;const lb=$('#lb');function show(i){cur=(i+D.length)%D.length;$('#lb img').src=D[cur][0];$('#lb span').textContent=`IMG_${String(cur+1).padStart(2,'0')} // ${D[cur][L=='id'?1:2]}`;lb.classList.add('o')}
 $('#gr').onclick=e=>{const c=e.target.closest('.card');c&&show(+c.dataset.i)};lb.onclick=()=>lb.classList.remove('o');addEventListener('keydown',e=>{if(e.key=='Escape')lb.classList.remove('o');if(lb.classList.contains('o')){if(e.key=='ArrowRight')show(cur+1);if(e.key=='ArrowLeft')show(cur-1)}});
 // marquee driven by scroll speed + parallax titles
 let lsy=scrollY,sv=0,sy=0,pend=[];
